@@ -3,3 +3,21 @@ GET http://localhost:3000/
 
 ### GET http://localhost:3000/products
 GET http://localhost:3000/products
+
+### GET http://localhost:3000/products/1
+GET http://localhost:3000/products/1
+
+### GET http://localhost:3000/products/1
+GET http://localhost:3000/products/78
+
+### GET http://localhost:3000/products/name/Chai
+GET http://localhost:3000/products/name/Chai
+
+### GET http://localhost:3000/products/name/lalala
+GET http://localhost:3000/products/name/lalala
+
+### GET http://localhost:3000/products/category/1
+GET http://localhost:3000/products/category/1
+
+### GET http://localhost:3000/products/category/20
+GET http://localhost:3000/products/category/20

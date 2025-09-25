@@ -3,13 +3,59 @@ const Product = require('../models/product');
 const getAllProducts = async (req, res) => {
   try {
     const products = await Product.findAll();
-    const productsData = products.map(product => product.dataValues);
-    res.json(productsData);
+    if (products.length === 0) {
+      res.status(404).send({ error: 'No products found' });
+      return;
+    }
+    res.json(products);
+  } catch (error) {
+    res.status(500).send({ error: 'Server is not running', description: error.message });
+  }
+}
+const getProductById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const product = await Product.findByPk(id);
+    if (!product) {
+      res.status(404).send({ error: 'Product not found' });
+      return;
+    }
+    res.json(product);
+  } catch (error) {
+    res.status(500).send({ error: 'Server is not running', description: error.message });
+  }
+}
+const getProductByName = async (req, res) => {
+  try {
+    const { name } = req.params;
+    const product = await Product.findOne({ where: { ProductName: name } });
+    if (!product) {
+      res.status(404).send({ error: 'Product not found' });
+      return;
+    }
+    res.json(product);
+  } catch (error) {
+    res.status(500).send({ error: 'Server is not running', description: error.message });
+  }
+}
+const getProductByCategory = async (req, res) => {
+  try {
+    const { CategoryID } = req.params;
+    const products = await Product.findAll({ where: { CategoryID } });
+    if (products.length === 0) {
+      res.status(404).send({ error: 'Products not found' });
+      return;
+    }
+    res.json(products);
   } catch (error) {
     res.status(500).send({ error: 'Server is not running', description: error.message });
   }
 }
 
+
 module.exports = {
-  getAllProducts
+  getAllProducts,
+  getProductById,
+  getProductByName,
+  getProductByCategory
 }
