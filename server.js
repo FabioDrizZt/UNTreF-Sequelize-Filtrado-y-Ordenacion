@@ -1,6 +1,7 @@
 const express = require('express');
 const app = express();
 const productRoutes = require('./src/routes/products');
+const productCategoryRoutes = require('./src/routes/productCategories');
 process.loadEnvFile();
 const port = process.env.PORT || 3000;
 
@@ -24,6 +25,7 @@ app.use(async (req, res, next) => {
 })
 
 app.use('/products', productRoutes)
+app.use('/products-categories', productCategoryRoutes)
 
 app.get('/', (req, res) => {
   res.send('Hello World!');

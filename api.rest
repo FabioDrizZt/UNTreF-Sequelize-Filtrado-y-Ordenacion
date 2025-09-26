@@ -21,3 +21,26 @@ GET http://localhost:3000/products/category/1
 
 ### GET http://localhost:3000/products/category/20
 GET http://localhost:3000/products/category/20
+
+### GET http://localhost:3000/products/buscar/Louisiana
+GET http://localhost:3000/products/buscar/Louisiana
+
+### GET http://localhost:3000/products/buscar/23  
+GET http://localhost:3000/products/buscar/23
+
+### GET http://localhost:3000/products/price/10/15
+GET http://localhost:3000/products/price/10/15
+
+### ENDPOINTS de productCategories
+
+### GET http://localhost:3000/products-categories
+GET http://localhost:3000/products-categories
+
+### GET http://localhost:3000/products-categories/1
+GET http://localhost:3000/products-categories/1
+
+### GET http://localhost:3000/products-categories/category/Beverages
+GET http://localhost:3000/products-categories/category/Beverages
+
+### GET http://localhost:3000/products-categories/category/Condiments
+GET http://localhost:3000/products-categories/category/Condiments
